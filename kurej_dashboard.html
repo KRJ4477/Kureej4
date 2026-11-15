@@ -958,19 +958,6 @@ svg{display:block;}
         <div class="insights-grid" id="insights-grid"></div>
       </div>
 
-      <!-- Market News -->
-      <div class="card anim-7" style="margin-bottom:24px;">
-        <div class="card-inner">
-          <div class="section-header" style="margin-bottom:14px;">
-            <span class="section-title">📰 Market News</span>
-            <button class="btn btn-ghost btn-sm" onclick="loadMarketNews()" id="news-refresh-btn" style="font-size:11px;">↻ Refresh</button>
-          </div>
-          <div id="market-news-body">
-            <div style="color:var(--text3);font-size:13px;text-align:center;padding:20px 0;">Loading news…</div>
-          </div>
-        </div>
-      </div>
-
       </div><!-- /#dash-content -->
     </div>
 
@@ -2223,7 +2210,6 @@ function renderDashboard(){
   renderInsights(st,trades);
   renderHourlyHeatmap(trades);
   renderStreakAndDrawdown(trades);
-  loadMarketNews();
 }
 
 function renderKPIs(st){
@@ -3722,46 +3708,6 @@ function addTradeCheck(){const v=document.getElementById('new-trade-check').valu
 function addHtf(){const v=document.getElementById('new-htf').value.trim();if(v){state.htfChecklist.push(v);document.getElementById('new-htf').value='';saveState();renderSystem();}}
 
 // legacy stub so any saved reference doesn't break
-// ── Market News ──────────────────────────────────────────────
-async function loadMarketNews(){
-  const el = document.getElementById('market-news-body');
-  const btn = document.getElementById('news-refresh-btn');
-  if(!el) return;
-  el.innerHTML = '<div style="color:var(--text3);font-size:13px;text-align:center;padding:20px 0;">⏳ Fetching latest news…</div>';
-  if(btn) btn.disabled = true;
-  try {
-    const feedUrl = 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=EURUSD%3DX,GC%3DF,DX-Y.NYB&region=US&lang=en-US';
-    const url = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&count=8`;
-    const res = await fetch(url);
-    const data = await res.json();
-    const items = data.items || [];
-    if(!items.length) throw new Error('empty');
-    el.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;">` +
-      items.slice(0,8).map(item => {
-        const ago = timeSince(new Date(item.pubDate));
-        const title = item.title.replace(/</g,'&lt;').replace(/>/g,'&gt;');
-        return `<a href="${item.link}" target="_blank" rel="noopener"
-          style="display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:10px;background:var(--glass);border:1px solid var(--border);text-decoration:none;transition:background .15s;"
-          onmouseover="this.style.background='var(--glass2)'" onmouseout="this.style.background='var(--glass)'">
-          <span style="font-size:13px;color:var(--text);line-height:1.4;">${title}</span>
-          <span style="font-size:11px;color:var(--text3);">${ago} · Yahoo Finance</span>
-        </a>`;
-      }).join('') +
-      `</div><div style="margin-top:10px;font-size:11px;color:var(--text3);text-align:right;">
-        <a href="https://finance.yahoo.com" target="_blank" style="color:var(--blue);">Open Yahoo Finance ↗</a>
-      </div>`;
-  } catch(e) {
-    el.innerHTML = `<div style="color:var(--text3);font-size:13px;padding:4px 0;">
-      Could not load live news. Quick links:
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-        <a href="https://www.forexfactory.com" target="_blank" class="btn btn-ghost btn-sm">📅 Forex Factory</a>
-        <a href="https://finance.yahoo.com/topic/stock-market-news/" target="_blank" class="btn btn-ghost btn-sm">📰 Yahoo Finance</a>
-        <a href="https://www.investing.com/news/forex-news" target="_blank" class="btn btn-ghost btn-sm">💱 Investing.com</a>
-        <a href="https://www.marketwatch.com" target="_blank" class="btn btn-ghost btn-sm">📊 MarketWatch</a>
-      </div></div>`;
-  }
-  if(btn) btn.disabled = false;
-}
 function timeSince(date){
   const s = Math.floor((new Date()-date)/1000);
   if(s<60) return `${s}s ago`;
