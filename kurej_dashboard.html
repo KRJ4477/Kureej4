@@ -730,6 +730,55 @@ svg{display:block;}
 .smart-field{display:flex;flex-direction:column;gap:4px;}
 .smart-label{font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
 .smart-val{color:var(--text2);line-height:1.5;}
+
+/* ── Business overview (Accounts page) ── */
+.biz-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+.biz-title{font-size:20px;font-weight:700;letter-spacing:-.01em;}
+.biz-sub{font-size:13px;color:var(--text3);margin-top:3px;}
+.biz-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.biz-tools .period-tabs{margin:0;}
+.biz-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px;}
+.biz-kpis .kpi-card{padding-left:22px;}
+.biz-kpis .kpi-card .bar{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--blue));}
+.biz-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:14px;margin-bottom:16px;}
+.biz-card-title{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:12px;}
+.biz-legend{display:flex;gap:14px;font-size:12px;color:var(--text2);margin-bottom:6px;}
+.biz-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+.biz-stat{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.biz-stat:last-child{border-bottom:none;}
+.biz-stat span:first-child{color:var(--text2);}
+.biz-stat span:last-child{font-family:var(--mono);font-weight:600;}
+.biz-hint{font-size:11px;color:var(--text3);margin-top:10px;line-height:1.5;}
+.biz-scroll{overflow-x:auto;}
+.biz-table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px;}
+.biz-table th{font-size:11px;font-weight:600;color:var(--text3);text-align:right;padding:9px 10px;background:var(--glass);white-space:nowrap;}
+.biz-table th:first-child,.biz-table td:first-child{text-align:left;position:sticky;left:0;background:#0b1020;z-index:1;}
+.biz-table th.cur{color:var(--blue);}
+.biz-table td{padding:11px 10px;text-align:right;font-family:var(--mono);border-top:1px solid var(--border);white-space:nowrap;}
+.biz-table td:first-child{font-family:var(--sans);font-weight:600;font-size:12px;color:var(--text2);}
+.biz-table td.tot,.biz-table th.tot{background:var(--glass2);font-weight:700;}
+.biz-table td.dim{color:var(--text3);}
+.biz-year{display:flex;align-items:center;gap:6px;}
+.biz-year button{width:28px;height:28px;border-radius:8px;border:1px solid var(--border);background:var(--glass2);color:var(--text);cursor:pointer;font-size:13px;}
+.biz-year button:hover{background:var(--glass3);}
+.biz-year span{font-family:var(--mono);font-size:13px;min-width:44px;text-align:center;}
+.biz-empty{text-align:center;padding:36px 20px;color:var(--text3);}
+.biz-empty b{display:block;color:var(--text);font-size:15px;margin-bottom:6px;}
+.biz-ledger td,.biz-ledger th{text-align:left;font-family:var(--sans);}
+.biz-ledger td.num,.biz-ledger th.num{text-align:right;}
+.biz-ledger td.num{font-family:var(--mono);}
+.biz-ledger th,.biz-ledger th:first-child{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--text3);background:var(--glass);}
+.biz-ledger th:first-child,.biz-ledger td:first-child{position:static;background:none;font-size:13px;font-weight:400;color:var(--text);}
+.biz-ledger{min-width:640px;}
+.biz-chip{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;}
+.biz-chip.inv{background:var(--blue-dim);color:var(--blue);}
+.biz-chip.wd{background:var(--green-dim);color:var(--green);}
+.biz-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.biz-seg button{padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--glass);color:var(--text2);font:600 13px var(--sans);cursor:pointer;}
+.biz-seg button.on.inv{background:var(--blue-dim);color:var(--blue);border-color:rgba(77,159,255,.4);}
+.biz-seg button.on.wd{background:var(--green-dim);color:var(--green);border-color:rgba(0,212,138,.4);}
+.biz-sect{font-size:12px;font-weight:600;color:var(--text2);margin:6px 0 -4px;grid-column:1/-1;}
+@media(max-width:900px){.biz-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -965,9 +1014,61 @@ svg{display:block;}
          PAGE: Accounts
     ═══════════════════════════════════════════════ -->
     <div class="page" id="page-accounts">
+      <!-- ── Business overview ── -->
+      <section id="biz-section" style="margin-bottom:34px;">
+        <div class="biz-head">
+          <div>
+            <div class="biz-title">Business overview</div>
+            <div class="biz-sub" id="biz-sub">Everything you have put in and taken out.</div>
+          </div>
+          <div class="biz-tools">
+            <div class="period-tabs" id="biz-range-tabs">
+              <div class="period-tab active" data-range="all" onclick="setBizRange('all')">All-time</div>
+              <div class="period-tab" data-range="new" id="biz-new-tab" onclick="setBizRange('new')">New system</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="openBizSettings()">⚙ Settings</button>
+            <button class="btn btn-primary btn-sm" onclick="openBizEntry(null)">+ Add entry</button>
+          </div>
+        </div>
+        <div class="biz-kpis" id="biz-kpis"></div>
+        <div class="biz-grid">
+          <div class="card"><div class="card-inner">
+            <div class="biz-card-title">Invested vs withdrawn by month</div>
+            <div class="biz-legend"><span><i style="background:var(--blue)"></i>Invested</span><span><i style="background:var(--green)"></i>Withdrawn</span></div>
+            <div id="biz-chart"></div>
+          </div></div>
+          <div class="card"><div class="card-inner">
+            <div class="biz-card-title">Accounts in this dashboard</div>
+            <div id="biz-accts"></div>
+          </div></div>
+        </div>
+        <div class="card" style="margin-bottom:14px;"><div class="card-inner">
+          <div class="section-header" style="margin-bottom:12px;">
+            <span class="biz-card-title" style="margin:0;">Monthly P&amp;L</span>
+            <div class="biz-year"><button onclick="bizYear(-1)" aria-label="Previous year">‹</button><span id="biz-year-label"></span><button onclick="bizYear(1)" aria-label="Next year">›</button></div>
+          </div>
+          <div class="biz-scroll" id="biz-monthly"></div>
+        </div></div>
+        <div class="card"><div class="card-inner">
+          <div class="section-header" style="margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+            <span class="biz-card-title" style="margin:0;">Money in and out</span>
+            <div class="biz-tools">
+              <div class="period-tabs" id="biz-led-tabs">
+                <div class="period-tab active" data-f="all" onclick="setBizLedger('all')">All</div>
+                <div class="period-tab" data-f="invest" onclick="setBizLedger('invest')">Invested</div>
+                <div class="period-tab" data-f="payout" onclick="setBizLedger('payout')">Withdrawn</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="exportBizCsv()">Export CSV</button>
+            </div>
+          </div>
+          <div class="biz-scroll" id="biz-ledger"></div>
+        </div></div>
+      </section>
+
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
         <div>
-          <div style="font-size:13px;color:var(--text3);">Manage all your prop firm and personal trading accounts</div>
+          <div class="biz-title" style="font-size:18px;">Your accounts</div>
+          <div style="font-size:13px;color:var(--text3);margin-top:3px;">Manage all your prop firm and personal trading accounts</div>
         </div>
         <button class="btn btn-primary" onclick="openAccountForm(null)">+ Add Account</button>
       </div>
@@ -1505,6 +1606,7 @@ let state = {
   refPeriod: 'all',
   journalPeriod: 'all',
   pmPeriod: 'all',
+  business: null,        // {entries:[{id,date,type,amount,firm,accountId,note}], systemStart, prior:{...}, range, year}
 };
 
 const STORAGE_KEY = 'kurej_trading_v1';
@@ -1699,6 +1801,7 @@ function acctTrades(id){
 // ACCOUNTS PAGE
 // ═══════════════════════════════════════════════════════════
 function renderAccounts(){
+  renderBusiness();
   const accts = state.accounts||[];
   const grid  = document.getElementById('accounts-grid');
   const empty = document.getElementById('accounts-empty');
@@ -1820,6 +1923,291 @@ function goToDashboardForAccount(id){
 function openLogTradeForAccount(id){
   state.activeAccountId = id;
   openLogTrade(null);
+}
+
+
+// ═══════════════════════════════════════════════════════════
+// BUSINESS OVERVIEW  (money in / money out, ROI, monthly P&L)
+// ═══════════════════════════════════════════════════════════
+const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let bizLedgerFilter = 'all', bizShowAll = false;
+
+function ensureBusiness(){
+  if(!state.business || typeof state.business!=='object') state.business = {};
+  const b = state.business;
+  if(!Array.isArray(b.entries)) b.entries = [];
+  if(b.systemStart===undefined) b.systemStart = '';
+  if(!b.prior) b.prior = {};
+  ['bought','passed','fundedLive','evalsLive','blown'].forEach(k=>{ b.prior[k] = +b.prior[k]||0; });
+  if(b.range!=='new') b.range = 'all';
+  if(!b.year) b.year = new Date().getFullYear();
+  return b;
+}
+function bizEsc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function bizMoney(n){ return '$'+Math.round(Math.abs(n)).toLocaleString('en-US'); }
+function bizSigned(n){ const r=Math.round(n); return (r<0?'\u2212':'+')+'$'+Math.abs(r).toLocaleString('en-US'); }
+function bizPct(n){ return (n>=0?'+':'\u2212')+Math.abs(n).toFixed(1)+'%'; }
+function bizInRange(e, range){
+  const b = ensureBusiness();
+  return !(range==='new' && b.systemStart) || e.date >= b.systemStart;
+}
+function bizEntries(range){ return ensureBusiness().entries.filter(e=>bizInRange(e, range||ensureBusiness().range)); }
+function bizTotals(list){
+  let inv=0, wd=0, nWd=0;
+  list.forEach(e=>{ if(e.type==='invest') inv+=e.amount; else { wd+=e.amount; nWd++; } });
+  return {inv, wd, nWd, pnl: wd-inv, roi: inv>0 ? (wd-inv)/inv*100 : null};
+}
+function acctCreatedOn(a){
+  const m = /^ac(\d{10,})$/.exec(a.id||'');
+  return m ? new Date(+m[1]).toISOString().slice(0,10) : null;
+}
+function bizAcctStats(range, invested){
+  const b = ensureBusiness(), accts = state.accounts||[];
+  let list = accts, pr = b.prior;
+  if(range==='new' && b.systemStart){
+    list = accts.filter(a=>{ const d=acctCreatedOn(a); return d && d>=b.systemStart; });
+    pr = {bought:0,passed:0,fundedLive:0,evalsLive:0,blown:0};
+  }
+  const n = ph => list.filter(a=>a.phase===ph).length;
+  const funded = n('Funded');
+  const bought = list.length + pr.bought;
+  const evalsLive = n('Challenge') + n('Verification') + pr.evalsLive;
+  const passed = funded + pr.passed;
+  const resolved = Math.max(0, bought - evalsLive);
+  return {
+    bought, evalsLive, passed, resolved,
+    fundedLive: funded + pr.fundedLive,
+    blown: n('Blown') + pr.blown,
+    passRate: resolved ? passed/resolved*100 : null,
+    costPerFunded: passed ? invested/passed : null,
+  };
+}
+
+function setBizRange(r){ const b=ensureBusiness(); if(r==='new' && !b.systemStart){ openBizSettings(); return; } b.range=r; saveState(); renderBusiness(); }
+function setBizLedger(f){ bizLedgerFilter=f; bizShowAll=false; renderBizLedger(); }
+function bizYear(d){ const b=ensureBusiness(); b.year+=d; saveState(); renderBizMonthly(); }
+
+function renderBusiness(){
+  if(!document.getElementById('biz-kpis')) return;
+  const b = ensureBusiness();
+  if(b.range==='new' && !b.systemStart) b.range='all';
+  document.querySelectorAll('#biz-range-tabs .period-tab').forEach(t=>t.classList.toggle('active', t.dataset.range===b.range));
+  const newTab = document.getElementById('biz-new-tab');
+  newTab.style.display = b.systemStart ? '' : 'none';
+  if(b.systemStart) newTab.textContent = 'New system \u00b7 since ' + new Date(b.systemStart+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  document.getElementById('biz-sub').textContent = b.range==='new'
+    ? 'Only entries dated on or after the new-system start date.'
+    : 'Everything since you started \u2014 your old sheet plus this dashboard.';
+
+  const list = bizEntries(b.range), t = bizTotals(list);
+  const all = bizTotals(b.entries);
+  const before = b.systemStart ? bizTotals(b.entries.filter(e=>e.date<b.systemStart)) : null;
+  const here = b.systemStart ? bizTotals(b.entries.filter(e=>e.date>=b.systemStart)) : null;
+  const pnlCol = t.pnl>=0 ? 'var(--green)' : 'var(--red)';
+  const roiTxt = t.roi===null ? '\u2014' : bizPct(t.roi);
+  const kpi = (label, icon, val, sub, accent, cls) => `<div class="kpi-card"><span class="bar" style="--accent:${accent}"></span>
+      <div class="kpi-label">${icon} ${label}</div><div class="kpi-val ${cls||''}">${val}</div><div class="kpi-sub">${sub}</div></div>`;
+  document.getElementById('biz-kpis').innerHTML =
+    kpi('Total invested','💳', bizMoney(t.inv),
+        (b.range==='all' && before && here && b.systemStart) ? `${bizMoney(before.inv)} before the dashboard + ${bizMoney(here.inv)} here` : 'Challenge and account purchases', 'var(--blue)') +
+    kpi('Total withdrawn','💸', bizMoney(t.wd),
+        t.nWd ? `${t.nWd} payout${t.nWd===1?'':'s'} \u00b7 avg ${bizMoney(t.wd/t.nWd)}` : 'No payouts yet', 'var(--green)', 'green') +
+    kpi('Net P&amp;L','📈', bizSigned(t.pnl), 'Withdrawn \u2212 invested', pnlCol, t.pnl>=0?'green':'red') +
+    kpi('ROI','🎯', roiTxt,
+        t.roi===null ? 'Add an investment to see ROI' : `Every $100 invested returned $${Math.round(100+t.roi)}`, pnlCol, t.roi===null?'':(t.roi>=0?'green':'red'));
+
+  renderBizChart(list);
+  renderBizAccts(b.range, t.inv);
+  renderBizMonthly();
+  renderBizLedger();
+}
+
+function renderBizChart(list){
+  const el = document.getElementById('biz-chart');
+  if(!list.length){ el.innerHTML = `<div class="biz-empty"><b>No entries yet</b>Add what you spent on accounts and what you withdrew to see the monthly picture.<br><br><button class="btn btn-primary btn-sm" onclick="openBizEntry(null)">+ Add entry</button></div>`; return; }
+  const by = {};
+  list.forEach(e=>{ const k=e.date.slice(0,7); (by[k]=by[k]||{inv:0,wd:0}); by[k][e.type==='invest'?'inv':'wd']+=e.amount; });
+  const keys = Object.keys(by).sort();
+  // fill gaps between first and last month, show the latest 12
+  const months = [];
+  let [y,m] = keys[0].split('-').map(Number); const [ly,lm] = keys[keys.length-1].split('-').map(Number);
+  while(y<ly || (y===ly && m<=lm)){ months.push(`${y}-${String(m).padStart(2,'0')}`); m++; if(m>12){m=1;y++;} }
+  const shown = months.slice(-12);
+  const max = Math.max(1, ...shown.map(k=>Math.max((by[k]||{}).inv||0,(by[k]||{}).wd||0)));
+  const nice = v => { const p=Math.pow(10,Math.floor(Math.log10(v))); const f=v/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p; };
+  const top = nice(max);
+  const W=640,H=250,L=48,R=10,T=10,B=28, iw=W-L-R, ih=H-T-B, slot=iw/shown.length, bw=Math.min(26, slot*0.3);
+  const yOf = v => T + ih - v/top*ih;
+  let g='';
+  for(let i=0;i<=4;i++){
+    const v = top*i/4, yy = yOf(v);
+    g += `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.07)"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#5f6e82" font-size="10" font-family="JetBrains Mono,monospace">${v>=1000?(v/1000)+'k':v}</text>`;
+  }
+  shown.forEach((k,i)=>{
+    const d = by[k]||{inv:0,wd:0}, cx = L + slot*i + slot/2;
+    const mo = MONTHS_SHORT[+k.slice(5)-1];
+    const bar = (v,x,c,lab) => v>0 ? `<rect x="${x}" y="${yOf(v)}" width="${bw}" height="${yOf(0)-yOf(v)}" rx="4" fill="${c}"><title>${mo} ${k.slice(0,4)} \u2014 ${lab}: ${bizMoney(v)}</title></rect>` : '';
+    g += bar(d.inv, cx-bw-2, '#4d9fff', 'Invested') + bar(d.wd, cx+2, '#00d48a', 'Withdrawn');
+    g += `<text x="${cx}" y="${H-8}" text-anchor="middle" fill="#9ba8bb" font-size="11" font-family="Outfit,sans-serif">${mo}</text>`;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Invested versus withdrawn by month" style="display:block;">${g}</svg>`;
+}
+
+function renderBizAccts(range, invested){
+  const s = bizAcctStats(range, invested);
+  const row = (a,v,c) => `<div class="biz-stat"><span>${a}</span><span ${c?`class="${c}"`:''}>${v}</span></div>`;
+  document.getElementById('biz-accts').innerHTML =
+    row('Accounts bought', s.bought) +
+    row('Pass rate', s.passRate===null ? '\u2014' : `${Math.round(s.passRate)}% (${s.passed}/${s.resolved})`) +
+    row('Cost per funded', s.costPerFunded===null ? '\u2014' : bizMoney(s.costPerFunded)) +
+    row('Funded live', s.fundedLive, s.fundedLive?'green':'') +
+    row('Evals live', s.evalsLive) +
+    row('Blown', s.blown, s.blown?'red':'') +
+    `<div class="biz-hint">Counted from the accounts below plus the old-sheet figures in Settings. Pass rate = passed \u00f7 evaluations no longer running. Cost per funded = invested \u00f7 passed.</div>`;
+}
+
+function renderBizMonthly(){
+  const b = ensureBusiness(), yr = b.year;
+  document.getElementById('biz-year-label').textContent = yr;
+  const mo = Array.from({length:12},()=>({inv:0,wd:0,has:false}));
+  b.entries.forEach(e=>{
+    if(e.date.slice(0,4)!==String(yr)) return;
+    const i = +e.date.slice(5,7)-1; mo[i].has = true; mo[i][e.type==='invest'?'inv':'wd'] += e.amount;
+  });
+  const now = new Date(), curIdx = now.getFullYear()===yr ? now.getMonth() : -1;
+  const dash = '<td class="dim">\u2014</td>';
+  const tot = mo.reduce((a,m)=>({inv:a.inv+m.inv,wd:a.wd+m.wd}),{inv:0,wd:0});
+  const cells = f => mo.map(m=>f(m)).join('');
+  const head = MONTHS_SHORT.map((n,i)=>`<th class="${i===curIdx?'cur':''}">${n.toUpperCase()}</th>`).join('');
+  const money = (v,m) => (!m.has || !v) ? dash : `<td>${bizMoney(v)}</td>`;
+  const pnlC = m => { if(!m.has) return dash; const p=m.wd-m.inv; return `<td class="${p>=0?'green':'red'}">${bizSigned(p)}</td>`; };
+  const roiC = m => { if(!m.has || m.inv<=0) return dash; const r=(m.wd-m.inv)/m.inv*100; return `<td class="${r>=0?'green':'red'}">${bizPct(r)}</td>`; };
+  const tp = tot.wd-tot.inv, anyData = mo.some(m=>m.has);
+  document.getElementById('biz-monthly').innerHTML = `<table class="biz-table"><thead><tr><th></th>${head}<th class="tot">TOTAL ${yr}</th></tr></thead><tbody>
+    <tr><td>Invested</td>${cells(m=>money(m.inv,m))}<td class="tot">${anyData?bizMoney(tot.inv):'\u2014'}</td></tr>
+    <tr><td>Withdrawn</td>${cells(m=>money(m.wd,m))}<td class="tot">${anyData?bizMoney(tot.wd):'\u2014'}</td></tr>
+    <tr><td>P&amp;L</td>${cells(pnlC)}<td class="tot ${anyData?(tp>=0?'green':'red'):''}">${anyData?bizSigned(tp):'\u2014'}</td></tr>
+    <tr><td>ROI</td>${cells(roiC)}<td class="tot ${tot.inv>0?(tp>=0?'green':'red'):''}">${tot.inv>0?bizPct(tp/tot.inv*100):'\u2014'}</td></tr>
+  </tbody></table>`;
+}
+
+function renderBizLedger(){
+  document.querySelectorAll('#biz-led-tabs .period-tab').forEach(t=>t.classList.toggle('active', t.dataset.f===bizLedgerFilter));
+  const b = ensureBusiness();
+  let rows = [...b.entries].sort((x,y)=> y.date.localeCompare(x.date) || String(y.id).localeCompare(String(x.id)));
+  if(bizLedgerFilter!=='all') rows = rows.filter(e=>e.type===bizLedgerFilter);
+  const el = document.getElementById('biz-ledger');
+  if(!rows.length){ el.innerHTML = `<div class="biz-empty" style="padding:24px;">${b.entries.length?'No entries match this filter.':'Nothing logged yet. Use <b style="display:inline;font-size:inherit;">+ Add entry</b> to record a purchase or a payout.'}</div>`; return; }
+  const cut = bizShowAll ? rows : rows.slice(0,8);
+  el.innerHTML = `<table class="biz-table biz-ledger"><thead><tr><th>Date</th><th>Type</th><th class="num">Amount</th><th>Firm / account</th><th>Note</th><th></th></tr></thead><tbody>` +
+    cut.map(e=>{
+      const inv = e.type==='invest';
+      const who = [e.firm, e.accountId ? acctName(e.accountId) : ''].filter(Boolean).map(bizEsc).join(' \u00b7 ') || '\u2014';
+      return `<tr><td class="mono">${bizEsc(e.date)}</td><td><span class="biz-chip ${inv?'inv':'wd'}">${inv?'Invested':'Withdrawn'}</span></td>
+        <td class="num ${inv?'':'green'}">${inv?'':'+'}${bizMoney(e.amount)}</td><td>${who}</td>
+        <td style="color:var(--text2);max-width:260px;overflow:hidden;text-overflow:ellipsis;">${bizEsc(e.note)||'\u2014'}</td>
+        <td style="text-align:right;white-space:nowrap;"><button class="btn btn-ghost btn-sm" onclick="openBizEntry('${e.id}')" aria-label="Edit entry">✏</button> <button class="btn btn-danger btn-sm" onclick="deleteBizEntry('${e.id}')" aria-label="Delete entry">✕</button></td></tr>`;
+    }).join('') + `</tbody></table>` +
+    (rows.length>8 ? `<div style="text-align:center;margin-top:12px;"><button class="btn btn-ghost btn-sm" onclick="bizShowAll=!bizShowAll;renderBizLedger()">${bizShowAll?'Show fewer':`Show all ${rows.length}`}</button></div>` : '');
+}
+
+// ── Forms ────────────────────────────────────────────────────
+function openBizEntry(id){
+  const b = ensureBusiness();
+  const e = id ? b.entries.find(x=>x.id===id) : null;
+  const type = e ? e.type : 'invest';
+  const today = new Date().toISOString().slice(0,10);
+  const firms = ['<option value="">\u2014</option>'].concat(PROP_FIRMS.map(f=>`<option ${e&&e.firm===f?'selected':''}>${f}</option>`)).join('');
+  const accts = ['<option value="">None</option>'].concat((state.accounts||[]).map(a=>`<option value="${bizEsc(a.id)}" ${e&&e.accountId===a.id?'selected':''}>${bizEsc(a.name)}</option>`)).join('');
+  document.getElementById('panel-title').textContent = e ? 'Edit entry' : 'Add entry';
+  document.getElementById('panel-body').innerHTML = `
+    <div class="form-grid">
+      <div class="form-group full"><label class="form-label">Type</label>
+        <div class="biz-seg">
+          <button type="button" class="inv ${type==='invest'?'on':''}" onclick="setBizType('invest')">Invested</button>
+          <button type="button" class="wd ${type==='payout'?'on':''}" onclick="setBizType('payout')">Withdrawn</button>
+        </div>
+        <input type="hidden" id="be-type" value="${type}">
+      </div>
+      <div class="form-group"><label class="form-label">Date</label><input type="date" id="be-date" value="${e?bizEsc(e.date):today}"></div>
+      <div class="form-group"><label class="form-label">Amount ($)</label><input type="number" id="be-amount" value="${e?e.amount:''}" placeholder="0.00" step="0.01" min="0"></div>
+      <div class="form-group"><label class="form-label">Prop firm (optional)</label><select id="be-firm">${firms}</select></div>
+      <div class="form-group"><label class="form-label">Linked account (optional)</label><select id="be-acct">${accts}</select></div>
+      <div class="form-group full"><label class="form-label">Note (optional)</label><input type="text" id="be-note" value="${e?bizEsc(e.note):''}" placeholder="e.g. 100K challenge, 80% payout"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closePanel()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveBizEntry('${id||''}')">💾 Save entry</button>
+    </div>`;
+  openPanel();
+  setTimeout(()=>{ const a=document.getElementById('be-amount'); if(a) a.focus(); }, 250);
+}
+function setBizType(t){
+  document.getElementById('be-type').value = t;
+  document.querySelectorAll('.biz-seg button').forEach(b=>b.classList.toggle('on', b.classList.contains(t==='invest'?'inv':'wd')));
+}
+function saveBizEntry(id){
+  const b = ensureBusiness();
+  const date = document.getElementById('be-date').value;
+  const amount = parseFloat(document.getElementById('be-amount').value);
+  if(!date){ alert('Pick a date for this entry.'); return; }
+  if(!(amount>0)){ alert('Enter an amount greater than 0.'); return; }
+  const entry = {
+    id: id || ('tx'+Date.now()+Math.random().toString(36).slice(2,6)),
+    date, amount: Math.round(amount*100)/100,
+    type: document.getElementById('be-type').value==='payout' ? 'payout' : 'invest',
+    firm: document.getElementById('be-firm').value,
+    accountId: document.getElementById('be-acct').value,
+    note: document.getElementById('be-note').value.trim(),
+  };
+  if(id) b.entries = b.entries.map(x=>x.id===id?entry:x); else b.entries.push(entry);
+  b.year = +date.slice(0,4);
+  saveState(); closePanel(); renderBusiness();
+}
+function deleteBizEntry(id){
+  if(!confirm('Delete this entry?')) return;
+  const b = ensureBusiness();
+  b.entries = b.entries.filter(x=>x.id!==id);
+  saveState(); renderBusiness();
+}
+function openBizSettings(){
+  const b = ensureBusiness(), p = b.prior;
+  const num = (id,label,v) => `<div class="form-group"><label class="form-label">${label}</label><input type="number" id="${id}" value="${v||''}" placeholder="0" min="0" step="1"></div>`;
+  document.getElementById('panel-title').textContent = 'Business settings';
+  document.getElementById('panel-body').innerHTML = `
+    <div class="form-grid">
+      <div class="biz-sect">New system</div>
+      <div class="form-group full"><label class="form-label">Start date (leave empty to hide the New system view)</label><input type="date" id="bs-start" value="${bizEsc(b.systemStart)}"></div>
+      <div class="biz-sect">Accounts from before this dashboard</div>
+      ${num('bs-bought','Accounts bought',p.bought)}
+      ${num('bs-passed','Evaluations passed',p.passed)}
+      ${num('bs-funded','Funded live',p.fundedLive)}
+      ${num('bs-evals','Evals live',p.evalsLive)}
+      ${num('bs-blown','Blown',p.blown)}
+    </div>
+    <div class="biz-hint">These are added to the accounts you track here, in the All-time view only. Money from your old sheet goes in as dated entries so it shows up in the monthly table.</div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closePanel()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveBizSettings()">💾 Save settings</button>
+    </div>`;
+  openPanel();
+}
+function saveBizSettings(){
+  const b = ensureBusiness(), v = id => Math.max(0, parseInt(document.getElementById(id).value,10)||0);
+  b.systemStart = document.getElementById('bs-start').value;
+  b.prior = {bought:v('bs-bought'), passed:v('bs-passed'), fundedLive:v('bs-funded'), evalsLive:v('bs-evals'), blown:v('bs-blown')};
+  if(!b.systemStart && b.range==='new') b.range='all';
+  saveState(); closePanel(); renderBusiness();
+}
+function exportBizCsv(){
+  const b = ensureBusiness();
+  if(!b.entries.length){ alert('Nothing to export yet.'); return; }
+  const q = v => '"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const rows = [['Date','Type','Amount','Firm','Account','Note']].concat(
+    [...b.entries].sort((x,y)=>x.date.localeCompare(y.date)).map(e=>[e.date, e.type==='invest'?'Invested':'Withdrawn', e.amount, e.firm||'', e.accountId?acctName(e.accountId):'', e.note||'']));
+  const blob = new Blob([rows.map(r=>r.map(q).join(',')).join('\n')], {type:'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `kurej_business_${new Date().toISOString().slice(0,10)}.csv`; a.click();
 }
 
 // ═══════════════════════════════════════════════════════════
