@@ -767,8 +767,9 @@ svg{display:block;}
 .biz-ledger td,.biz-ledger th{text-align:left;font-family:var(--sans);}
 .biz-ledger td.num,.biz-ledger th.num{text-align:right;}
 .biz-ledger td.num{font-family:var(--mono);}
+.biz-ledger td:first-child{position:static;background:none;font-size:13px;font-weight:400;color:var(--text);}
+.biz-ledger th:first-child{position:static;}
 .biz-ledger th,.biz-ledger th:first-child{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--text3);background:var(--glass);}
-.biz-ledger th:first-child,.biz-ledger td:first-child{position:static;background:none;font-size:13px;font-weight:400;color:var(--text);}
 .biz-ledger{min-width:640px;}
 .biz-chip{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;}
 .biz-chip.inv{background:var(--blue-dim);color:var(--blue);}
@@ -1042,14 +1043,13 @@ svg{display:block;}
             <div id="biz-accts"></div>
           </div></div>
         </div>
-        <div class="card" style="margin-bottom:14px;"><div class="card-inner">
+        <div class="card"><div class="card-inner">
           <div class="section-header" style="margin-bottom:12px;">
             <span class="biz-card-title" style="margin:0;">Monthly P&amp;L</span>
             <div class="biz-year"><button onclick="bizYear(-1)" aria-label="Previous year">‹</button><span id="biz-year-label"></span><button onclick="bizYear(1)" aria-label="Next year">›</button></div>
           </div>
           <div class="biz-scroll" id="biz-monthly"></div>
-        </div></div>
-        <div class="card"><div class="card-inner">
+          <div style="height:1px;background:var(--border);margin:22px 0 18px;"></div>
           <div class="section-header" style="margin-bottom:12px;flex-wrap:wrap;gap:10px;">
             <span class="biz-card-title" style="margin:0;">Money in and out</span>
             <div class="biz-tools">
